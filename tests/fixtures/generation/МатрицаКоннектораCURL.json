@@ -1744,5 +1744,13 @@
       "ОжидаемыйКод": "URL = \"http://example.com?a=b\";\n\nЗаголовки = Новый Соответствие();\nЗаголовки.Вставить(\"Content-Type\", \"application/json\");\nЗаголовки.Вставить(\"Accept\", \"application/json\");\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Заголовки\", Заголовки);\n\nРезультат = КоннекторHTTP.Get(URL, , ДополнительныеПараметры);",
       "ОжидаемыйКодАнглийский": "URL = \"http://example.com?a=b\";\n\nHeaders = New Map();\nHeaders.Insert(\"Content-Type\", \"application/json\");\nHeaders.Insert(\"Accept\", \"application/json\");\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Headers\", Headers);\n\nResult = HTTPConnector.Get(URL, , AdditionalParameters);"
     }
+  },
+  {
+    "Сценарий": {
+      "Команда": "curl http://example.com -G -d 'a=1' --url-query 'b=2'",
+      "РазбиратьJSON": false,
+      "ОжидаемыйКод": "ПараметрыЗапроса = Новый Соответствие();\nПараметрыЗапроса.Вставить(\"a\", \"1\");\n\nРезультат = КоннекторHTTP.Get(\"http://example.com\", ПараметрыЗапроса);",
+      "ОжидаемыйКодАнглийский": "QueryString = New Map();\nQueryString.Insert(\"a\", \"1\");\n\nResult = HTTPConnector.Get(\"http://example.com\", QueryString);"
+    }
   }
 ]

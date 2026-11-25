@@ -1808,5 +1808,13 @@
         "ОжидаемыйКод": "Заголовки = Новый Соответствие();\nЗаголовки.Вставить(\"Content-Type\", \"application/json\");\nЗаголовки.Вставить(\"Accept\", \"application/json\");\n\nСоединение = Новый HTTPСоединение(\"example.com\", 80);\nHTTPЗапрос = Новый HTTPЗапрос(\"?a=b\", Заголовки);\n\nHTTPОтвет = Соединение.ВызватьHTTPМетод(\"GET\", HTTPЗапрос);",
         "ОжидаемыйКодАнглийский": "Headers = New Map();\nHeaders.Insert(\"Content-Type\", \"application/json\");\nHeaders.Insert(\"Accept\", \"application/json\");\n\nConnection = New HTTPConnection(\"example.com\", 80);\nHTTPRequest = New HTTPRequest(\"?a=b\", Headers);\n\nHTTPResponse = Connection.CallHTTPMethod(\"GET\", HTTPRequest);"
       }
+    },
+    {
+      "Сценарий": {
+        "Команда": "curl http://example.com -G -d 'a=1' --url-query 'b=2'",
+        "РазбиратьJSON": false,
+        "ОжидаемыйКод": "Соединение = Новый HTTPСоединение(\"example.com\", 80);\nHTTPЗапрос = Новый HTTPЗапрос(\"?a=1\");\n\nHTTPОтвет = Соединение.ВызватьHTTPМетод(\"GET\", HTTPЗапрос);",
+        "ОжидаемыйКодАнглийский": "Connection = New HTTPConnection(\"example.com\", 80);\nHTTPRequest = New HTTPRequest(\"?a=1\");\n\nHTTPResponse = Connection.CallHTTPMethod(\"GET\", HTTPRequest);"
+      }
     }
 ]

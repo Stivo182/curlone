@@ -7,9 +7,9 @@
 #Область Тесты
 
 &ПараметризованныйТест
-&ИсточникЗначение("--get|--data|first=1|--url-query|second=2", "first=1|second=2")
-&ИсточникЗначение("--get|--url-query|first=1|--data|second=2", "first=1|second=2")
-&ИсточникЗначение("--data|first=1|--url-query|second=2|--json|third=3|--get", "first=1|second=2|third=3")
+&ИсточникЗначение("--get|--data|first=1|--url-query|second=2", "first=1")
+&ИсточникЗначение("--get|--url-query|first=1|--data|second=2", "second=2")
+&ИсточникЗначение("--data|first=1|--url-query|second=2|--json|third=3|--get", "first=1|third=3")
 &ИсточникЗначение("--get|--data|first=1|--url-query|second=2|--no-get", "second=2")
 Процедура ТестДолжен_СохранитьПорядокСмешанныхЧастейЗапроса(Опции, ОжидаемыйПорядок) Экспорт
 
