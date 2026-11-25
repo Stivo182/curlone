@@ -282,7 +282,7 @@
 		// Имена из ресурсов генераторов резервируются в обеих локалях, включая числовые суффиксы.
 		СлужебныеИмена = "Headers|Connection|SecureConnection|HTTPRequest|HTTPResponse|Proxy|RequestBody"
 			+ "|RequestBodyParts|MultipartSeparator|ClientCertificate|CertificationAuthorityCertificates"
-			+ "|ResourceAddress|LineSeparator|DataWriter|Stream|TextReader|Files|File|Catalog|JSONReader"
+			+ "|ResourceAddress|LineSeparator|DataWriter|Stream|TextReader|Files|FormParts|File|Catalog|JSONReader"
 			+ "|Result|PartText|Authentication|AdditionalParameters|Data|DataParts|QueryString|URL|FileText"
 			+ "|HTTPBodyParts|FormBoundary|PartData|ResponseFileName|ResponseFile|ResponseData|RequestData"
 			+ "|Address|HTTPConnection|FTPConnection|FTPFiles|FTPLocalFile|FTPSecureConnection|FTPClientCertificate"
