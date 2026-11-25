@@ -1816,5 +1816,13 @@
         "ОжидаемыйКод": "Соединение = Новый HTTPСоединение(\"example.com\", 80);\nHTTPЗапрос = Новый HTTPЗапрос(\"?a=1\");\n\nHTTPОтвет = Соединение.ВызватьHTTPМетод(\"GET\", HTTPЗапрос);",
         "ОжидаемыйКодАнглийский": "Connection = New HTTPConnection(\"example.com\", 80);\nHTTPRequest = New HTTPRequest(\"?a=1\");\n\nHTTPResponse = Connection.CallHTTPMethod(\"GET\", HTTPRequest);"
       }
+    },
+    {
+      "Сценарий": {
+        "Команда": "curl http://example.com -d '' -d 'a=1'",
+        "РазбиратьJSON": false,
+        "ОжидаемыйКод": "Заголовки = Новый Соответствие();\nЗаголовки.Вставить(\"Content-Type\", \"application/x-www-form-urlencoded\");\n\nСоединение = Новый HTTPСоединение(\"example.com\", 80);\nHTTPЗапрос = Новый HTTPЗапрос(\"/\", Заголовки);\nHTTPЗапрос.УстановитьТелоИзСтроки(\"\" + \"a=1\");\n\nHTTPОтвет = Соединение.ВызватьHTTPМетод(\"POST\", HTTPЗапрос);",
+        "ОжидаемыйКодАнглийский": "Headers = New Map();\nHeaders.Insert(\"Content-Type\", \"application/x-www-form-urlencoded\");\n\nConnection = New HTTPConnection(\"example.com\", 80);\nHTTPRequest = New HTTPRequest(\"/\", Headers);\nHTTPRequest.SetBodyFromString(\"\" + \"a=1\");\n\nHTTPResponse = Connection.CallHTTPMethod(\"POST\", HTTPRequest);"
+      }
     }
 ]

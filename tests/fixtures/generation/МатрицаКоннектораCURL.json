@@ -1752,5 +1752,13 @@
       "ОжидаемыйКод": "ПараметрыЗапроса = Новый Соответствие();\nПараметрыЗапроса.Вставить(\"a\", \"1\");\n\nРезультат = КоннекторHTTP.Get(\"http://example.com\", ПараметрыЗапроса);",
       "ОжидаемыйКодАнглийский": "QueryString = New Map();\nQueryString.Insert(\"a\", \"1\");\n\nResult = HTTPConnector.Get(\"http://example.com\", QueryString);"
     }
+  },
+  {
+    "Сценарий": {
+      "Команда": "curl http://example.com -d '' -d 'a=1'",
+      "РазбиратьJSON": false,
+      "ОжидаемыйКод": "Данные = \"\"\n\t+ \"a=1\";\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
+      "ОжидаемыйКодАнглийский": "Data = \"\"\n\t+ \"a=1\";\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+    }
   }
 ]
