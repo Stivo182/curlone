@@ -1688,5 +1688,13 @@
       "ОжидаемыйКод": "FIRST = \"\";\nSECOND = \"\";\n\nДанные = FIRST + \"=1\"\n\t+ \"&\" + SECOND + \"=2\";\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
       "ОжидаемыйКодАнглийский": "FIRST = \"\";\nSECOND = \"\";\n\nData = FIRST + \"=1\"\n\t+ \"&\" + SECOND + \"=2\";\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
     }
+  },
+  {
+    "Сценарий": {
+      "Команда": "curl -X OPTIONS -H 'X-Test: 1' http://example.com",
+      "РазбиратьJSON": false,
+      "ОжидаемыйКод": "Заголовки = Новый Соответствие();\nЗаголовки.Вставить(\"X-Test\", \"1\");\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Заголовки\", Заголовки);\n\nРезультат = КоннекторHTTP.Options(\"http://example.com\", ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Headers = New Map();\nHeaders.Insert(\"X-Test\", \"1\");\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Headers\", Headers);\n\nResult = HTTPConnector.Options(\"http://example.com\", AdditionalParameters);"
+    }
   }
 ]
