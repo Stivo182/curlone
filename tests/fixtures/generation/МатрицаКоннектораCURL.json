@@ -835,8 +835,8 @@
     "Сценарий": {
       "Команда": "curl http://example.com/ -F name=John -F shoesize=11",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"name\", \"John\");\nДанные.Вставить(\"shoesize\", \"11\");\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"name\", \"John\");\nData.Insert(\"shoesize\", \"11\");\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"name\");\nФайл.Вставить(\"Данные\", \"John\");\nФайлы.Добавить(Файл);\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"shoesize\");\nФайл.Вставить(\"Данные\", \"11\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"name\");\nFile.Insert(\"Data\", \"John\");\nFiles.Add(File);\n\nFile = New Structure();\nFile.Insert(\"Name\", \"shoesize\");\nFile.Insert(\"Data\", \"11\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
@@ -875,24 +875,24 @@
     "Сценарий": {
       "Команда": "curl http://example.com/ -F 'story=<hugefile.txt'",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "ЧтениеТекста = Новый ЧтениеТекста(\"hugefile.txt\");\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nДанные = Новый Соответствие();\nДанные.Вставить(\"story\", ТекстовыеДанныеФайла_1);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "TextReader = New TextReader(\"hugefile.txt\");\nFileText_1 = TextReader.Read();\nTextReader.Close();\n\nData = New Map();\nData.Insert(\"story\", FileText_1);\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile.txt\");\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"story\");\nФайл.Вставить(\"Данные\", ТекстовыеДанныеФайла_1);\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nTextReader = New TextReader(\"hugefile.txt\");\nFileText_1 = TextReader.Read();\nTextReader.Close();\n\nFile = New Structure();\nFile.Insert(\"Name\", \"story\");\nFile.Insert(\"Data\", FileText_1);\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
     "Сценарий": {
       "Команда": "curl http://example.com/ -F 'story=<hugefile1.txt' -F 'story=<hugefile2.txt'",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "ЧтениеТекста = Новый ЧтениеТекста(\"hugefile1.txt\");\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile2.txt\");\nТекстовыеДанныеФайла_2 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nДанные = Новый Соответствие();\nДанные.Вставить(\"story\", Новый Массив());\nДанные[\"story\"].Добавить(ТекстовыеДанныеФайла_1);\nДанные[\"story\"].Добавить(ТекстовыеДанныеФайла_2);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "TextReader = New TextReader(\"hugefile1.txt\");\nFileText_1 = TextReader.Read();\nTextReader.Close();\n\nTextReader = New TextReader(\"hugefile2.txt\");\nFileText_2 = TextReader.Read();\nTextReader.Close();\n\nData = New Map();\nData.Insert(\"story\", New Array());\nData[\"story\"].Add(FileText_1);\nData[\"story\"].Add(FileText_2);\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile1.txt\");\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"story\");\nФайл.Вставить(\"Данные\", ТекстовыеДанныеФайла_1);\nФайлы.Добавить(Файл);\n\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile2.txt\");\nТекстовыеДанныеФайла_2 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"story\");\nФайл.Вставить(\"Данные\", ТекстовыеДанныеФайла_2);\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nTextReader = New TextReader(\"hugefile1.txt\");\nFileText_1 = TextReader.Read();\nTextReader.Close();\n\nFile = New Structure();\nFile.Insert(\"Name\", \"story\");\nFile.Insert(\"Data\", FileText_1);\nFiles.Add(File);\n\nTextReader = New TextReader(\"hugefile2.txt\");\nFileText_2 = TextReader.Read();\nTextReader.Close();\n\nFile = New Structure();\nFile.Insert(\"Name\", \"story\");\nFile.Insert(\"Data\", FileText_2);\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
     "Сценарий": {
       "Команда": "curl http://example.com/ -F 'story=<hugefile1.txt' -F 'story=<hugefile2.txt' -F 'story=<hugefile3.txt'",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "ЧтениеТекста = Новый ЧтениеТекста(\"hugefile1.txt\");\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile2.txt\");\nТекстовыеДанныеФайла_2 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile3.txt\");\nТекстовыеДанныеФайла_3 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nДанные = Новый Соответствие();\nДанные.Вставить(\"story\", Новый Массив());\nДанные[\"story\"].Добавить(ТекстовыеДанныеФайла_1);\nДанные[\"story\"].Добавить(ТекстовыеДанныеФайла_2);\nДанные[\"story\"].Добавить(ТекстовыеДанныеФайла_3);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "TextReader = New TextReader(\"hugefile1.txt\");\nFileText_1 = TextReader.Read();\nTextReader.Close();\n\nTextReader = New TextReader(\"hugefile2.txt\");\nFileText_2 = TextReader.Read();\nTextReader.Close();\n\nTextReader = New TextReader(\"hugefile3.txt\");\nFileText_3 = TextReader.Read();\nTextReader.Close();\n\nData = New Map();\nData.Insert(\"story\", New Array());\nData[\"story\"].Add(FileText_1);\nData[\"story\"].Add(FileText_2);\nData[\"story\"].Add(FileText_3);\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile1.txt\");\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"story\");\nФайл.Вставить(\"Данные\", ТекстовыеДанныеФайла_1);\nФайлы.Добавить(Файл);\n\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile2.txt\");\nТекстовыеДанныеФайла_2 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"story\");\nФайл.Вставить(\"Данные\", ТекстовыеДанныеФайла_2);\nФайлы.Добавить(Файл);\n\nЧтениеТекста = Новый ЧтениеТекста(\"hugefile3.txt\");\nТекстовыеДанныеФайла_3 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"story\");\nФайл.Вставить(\"Данные\", ТекстовыеДанныеФайла_3);\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nTextReader = New TextReader(\"hugefile1.txt\");\nFileText_1 = TextReader.Read();\nTextReader.Close();\n\nFile = New Structure();\nFile.Insert(\"Name\", \"story\");\nFile.Insert(\"Data\", FileText_1);\nFiles.Add(File);\n\nTextReader = New TextReader(\"hugefile2.txt\");\nFileText_2 = TextReader.Read();\nTextReader.Close();\n\nFile = New Structure();\nFile.Insert(\"Name\", \"story\");\nFile.Insert(\"Data\", FileText_2);\nFiles.Add(File);\n\nTextReader = New TextReader(\"hugefile3.txt\");\nFileText_3 = TextReader.Read();\nTextReader.Close();\n\nFile = New Structure();\nFile.Insert(\"Name\", \"story\");\nFile.Insert(\"Data\", FileText_3);\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
@@ -907,8 +907,8 @@
     "Сценарий": {
       "Команда": "curl http://example.com/ -F \"name=daniel;type=text/foo\"",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"name\", \"daniel\");\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"name\", \"daniel\");\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"name\");\nФайл.Вставить(\"Данные\", \"daniel\");\nФайл.Вставить(\"Тип\", \"text/foo\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"name\");\nFile.Insert(\"Data\", \"daniel\");\nFile.Insert(\"Type\", \"text/foo\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
@@ -931,16 +931,16 @@
     "Сценарий": {
       "Команда": "curl http://example.com/ -F \"colors=\\\"red; green; blue\\\";type=text/x-myapp\"",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"colors\", \"red; green; blue\");\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"colors\", \"red; green; blue\");\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"colors\");\nФайл.Вставить(\"Данные\", \"red; green; blue\");\nФайл.Вставить(\"Тип\", \"text/x-myapp\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"colors\");\nFile.Insert(\"Data\", \"red; green; blue\");\nFile.Insert(\"Type\", \"text/x-myapp\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
     "Сценарий": {
       "Команда": "curl http://example.com/ -F \"submit=OK;headers=\\\"X-submit-type: OK\\\"\"",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"submit\", \"OK\");\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"submit\", \"OK\");\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"submit\");\nФайл.Вставить(\"Данные\", \"OK\");\nФайл.Вставить(\"Заголовки\", Новый Соответствие());\nФайл.Заголовки.Вставить(\"X-submit-type\", \"OK\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"submit\");\nFile.Insert(\"Data\", \"OK\");\nFile.Insert(\"Headers\", New Map());\nFile.Headers.Insert(\"X-submit-type\", \"OK\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
@@ -963,24 +963,24 @@
     "Сценарий": {
       "Команда": "curl http://example.com/ --form-string name=data",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"name\", \"data\");\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"name\", \"data\");\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"name\");\nФайл.Вставить(\"Данные\", \"data\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"name\");\nFile.Insert(\"Data\", \"data\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
     "Сценарий": {
       "Команда": "curl http://example.com/ --form-string 'name=@data;type=some'",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"name\", \"@data;type=some\");\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"name\", \"@data;type=some\");\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"name\");\nФайл.Вставить(\"Данные\", \"@data;type=some\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"name\");\nFile.Insert(\"Data\", \"@data;type=some\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
     "Сценарий": {
       "Команда": "curl http://example.com/ -F name=John= -F 'brief=doctor=111;type=text/foo'",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"name\", \"John=\");\nДанные.Вставить(\"brief\", \"doctor=111\");\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"name\", \"John=\");\nData.Insert(\"brief\", \"doctor=111\");\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"name\");\nФайл.Вставить(\"Данные\", \"John=\");\nФайлы.Добавить(Файл);\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"brief\");\nФайл.Вставить(\"Данные\", \"doctor=111\");\nФайл.Вставить(\"Тип\", \"text/foo\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"name\");\nFile.Insert(\"Data\", \"John=\");\nFiles.Add(File);\n\nFile = New Structure();\nFile.Insert(\"Name\", \"brief\");\nFile.Insert(\"Data\", \"doctor=111\");\nFile.Insert(\"Type\", \"text/foo\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
@@ -995,8 +995,8 @@
     "Сценарий": {
       "Команда": "curl http://example.com/ \\\n-F multiline1=\"line1\n\\\"line2\\\"\n'line3'\" \\\n-F 'multiline2=line1\nline2'",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"multiline1\", \"line1\n|\"\"line2\"\"\n|'line3'\");\nДанные.Вставить(\"multiline2\", \"line1\n|line2\");\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"multiline1\", \"line1\n|\"\"line2\"\"\n|\u0027line3\u0027\");\nData.Insert(\"multiline2\", \"line1\n|line2\");\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"multiline1\");\nФайл.Вставить(\"Данные\", \"line1\n|\"\"line2\"\"\n|'line3'\");\nФайлы.Добавить(Файл);\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"multiline2\");\nФайл.Вставить(\"Данные\", \"line1\n|line2\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"multiline1\");\nFile.Insert(\"Data\", \"line1\n|\"\"line2\"\"\n|\u0027line3\u0027\");\nFiles.Add(File);\n\nFile = New Structure();\nFile.Insert(\"Name\", \"multiline2\");\nFile.Insert(\"Data\", \"line1\n|line2\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
@@ -1059,8 +1059,8 @@
     "Сценарий": {
       "Команда": "curl http://example.com -F $NAME=$VAL",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "NAME = \"\";\nCURL_VAL = \"\";\n\nДанные = Новый Соответствие();\nДанные.Вставить(NAME, CURL_VAL);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "NAME = \"\";\nCURL_VAL = \"\";\n\nData = New Map();\nData.Insert(NAME, CURL_VAL);\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "CURL_VAL = \"\";\nNAME = \"\";\n\nФайлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", NAME);\nФайл.Вставить(\"Данные\", CURL_VAL);\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "CURL_VAL = \"\";\nNAME = \"\";\n\nFiles = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", NAME);\nFile.Insert(\"Data\", CURL_VAL);\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
@@ -1075,8 +1075,8 @@
     "Сценарий": {
       "Команда": "curl http://example.com -F \"$NAME=<$FILE\"",
       "РазбиратьJSON": false,
-      "ОжидаемыйКод": "NAME = \"\";\nCURL_FILE = \"\";\n\nЧтениеТекста = Новый ЧтениеТекста(CURL_FILE);\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nДанные = Новый Соответствие();\nДанные.Вставить(NAME, ТекстовыеДанныеФайла_1);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
-      "ОжидаемыйКодАнглийский": "NAME = \"\";\nCURL_FILE = \"\";\n\nTextReader = New TextReader(CURL_FILE);\nFileText_1 = TextReader.Read();\nTextReader.Close();\n\nData = New Map();\nData.Insert(NAME, FileText_1);\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+      "ОжидаемыйКод": "NAME = \"\";\nCURL_FILE = \"\";\n\nФайлы = Новый Массив();\nЧтениеТекста = Новый ЧтениеТекста(CURL_FILE);\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", NAME);\nФайл.Вставить(\"Данные\", ТекстовыеДанныеФайла_1);\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "NAME = \"\";\nCURL_FILE = \"\";\n\nFiles = New Array();\nTextReader = New TextReader(CURL_FILE);\nFileText_1 = TextReader.Read();\nTextReader.Close();\n\nFile = New Structure();\nFile.Insert(\"Name\", NAME);\nFile.Insert(\"Data\", FileText_1);\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   },
   {
@@ -1719,6 +1719,14 @@
       "РазбиратьJSON": false,
       "ОжидаемыйКод": "Данные = \"hello%20world\";\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
       "ОжидаемыйКодАнглийский": "Data = \"hello%20world\";\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+    }
+  },
+  {
+    "Сценарий": {
+      "Команда": "curl -F 'field=value' http://example.com",
+      "РазбиратьJSON": false,
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"field\");\nФайл.Вставить(\"Данные\", \"value\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"field\");\nFile.Insert(\"Data\", \"value\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
   }
 ]
