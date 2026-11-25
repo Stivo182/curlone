@@ -1712,5 +1712,13 @@
       "ОжидаемыйКод": "ЧтениеТекста = Новый ЧтениеТекста(\"missing.txt\");\nТекстовыеДанныеФайла_1 = ЧтениеТекста.Прочитать();\nЧтениеТекста.Закрыть();\nТекстовыеДанныеФайла_1 = КодироватьСтроку(ТекстовыеДанныеФайла_1, СпособКодированияСтроки.КодировкаURL);\n\nДанные = \"a=\" + ТекстовыеДанныеФайла_1\n\t+ \"&b=c\";\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
       "ОжидаемыйКодАнглийский": "TextReader = New TextReader(\"missing.txt\");\nFileText_1 = TextReader.Read();\nTextReader.Close();\nFileText_1 = EncodeString(FileText_1, StringEncodingMethod.URLEncoding);\n\nData = \"a=\" + FileText_1\n\t+ \"&b=c\";\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
     }
+  },
+  {
+    "Сценарий": {
+      "Команда": "curl --data-urlencode 'hello world' http://example.com",
+      "РазбиратьJSON": false,
+      "ОжидаемыйКод": "Данные = \"hello%20world\";\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
+      "ОжидаемыйКодАнглийский": "Data = \"hello%20world\";\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
+    }
   }
 ]
