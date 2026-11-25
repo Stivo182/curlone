@@ -1696,5 +1696,13 @@
       "ОжидаемыйКод": "Заголовки = Новый Соответствие();\nЗаголовки.Вставить(\"X-Test\", \"1\");\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Заголовки\", Заголовки);\n\nРезультат = КоннекторHTTP.Options(\"http://example.com\", ДополнительныеПараметры);",
       "ОжидаемыйКодАнглийский": "Headers = New Map();\nHeaders.Insert(\"X-Test\", \"1\");\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Headers\", Headers);\n\nResult = HTTPConnector.Options(\"http://example.com\", AdditionalParameters);"
     }
+  },
+  {
+    "Сценарий": {
+      "Команда": "curl -X GET --data 'a=1' http://example.com",
+      "РазбиратьJSON": false,
+      "ОжидаемыйКод": "Данные = Новый Соответствие();\nДанные.Вставить(\"a\", \"1\");\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Данные\", Данные);\n\nРезультат = КоннекторHTTP.ВызватьМетод(\"GET\", \"http://example.com\", ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Data = New Map();\nData.Insert(\"a\", \"1\");\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Data\", Data);\n\nResult = HTTPConnector.CallMethod(\"GET\", \"http://example.com\", AdditionalParameters);"
+    }
   }
 ]
