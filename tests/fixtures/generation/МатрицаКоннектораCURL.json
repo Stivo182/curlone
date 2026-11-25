@@ -1728,5 +1728,13 @@
       "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"field\");\nФайл.Вставить(\"Данные\", \"value\");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
       "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"field\");\nFile.Insert(\"Data\", \"value\");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
     }
+  },
+  {
+    "Сценарий": {
+      "Команда": "curl -O 'https://example.com/a%2Fb.txt'",
+      "РазбиратьJSON": false,
+      "ОжидаемыйКод": "Результат = КоннекторHTTP.Get(\"https://example.com/a%2Fb.txt\");\n\nИмяФайлаОтвета = \"a%2Fb.txt\";\nДанныеОтвета = КоннекторHTTP.КакДвоичныеДанные(Результат);\nДанныеОтвета.Записать(ИмяФайлаОтвета);\nРезультат = ИмяФайлаОтвета;",
+      "ОжидаемыйКодАнглийский": "Result = HTTPConnector.Get(\"https://example.com/a%2Fb.txt\");\n\nResponseFileName = \"a%2Fb.txt\";\nResponseData = HTTPConnector.AsBinaryData(Result);\nResponseData.Write(ResponseFileName);\nResult = ResponseFileName;"
+    }
   }
 ]
