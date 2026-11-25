@@ -1760,5 +1760,13 @@
       "ОжидаемыйКод": "Данные = \"\"\n\t+ \"a=1\";\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", Данные);",
       "ОжидаемыйКодАнглийский": "Data = \"\"\n\t+ \"a=1\";\n\nResult = HTTPConnector.Post(\"http://example.com\", Data);"
     }
+  },
+  {
+    "Сценарий": {
+      "Команда": "curl http://example.com -F 'trimmed=  value  ' -F 'quoted=\"  value  \"' --form-string 'literal=  value  '",
+      "РазбиратьJSON": false,
+      "ОжидаемыйКод": "Файлы = Новый Массив();\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"trimmed\");\nФайл.Вставить(\"Данные\", \"value\");\nФайлы.Добавить(Файл);\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"quoted\");\nФайл.Вставить(\"Данные\", \"  value  \");\nФайлы.Добавить(Файл);\n\nФайл = Новый Структура();\nФайл.Вставить(\"Имя\", \"literal\");\nФайл.Вставить(\"Данные\", \"  value  \");\nФайлы.Добавить(Файл);\n\nДополнительныеПараметры = Новый Структура();\nДополнительныеПараметры.Вставить(\"Файлы\", Файлы);\n\nРезультат = КоннекторHTTP.Post(\"http://example.com\", , ДополнительныеПараметры);",
+      "ОжидаемыйКодАнглийский": "Files = New Array();\nFile = New Structure();\nFile.Insert(\"Name\", \"trimmed\");\nFile.Insert(\"Data\", \"value\");\nFiles.Add(File);\n\nFile = New Structure();\nFile.Insert(\"Name\", \"quoted\");\nFile.Insert(\"Data\", \"  value  \");\nFiles.Add(File);\n\nFile = New Structure();\nFile.Insert(\"Name\", \"literal\");\nFile.Insert(\"Data\", \"  value  \");\nFiles.Add(File);\n\nAdditionalParameters = New Structure();\nAdditionalParameters.Insert(\"Files\", Files);\n\nResult = HTTPConnector.Post(\"http://example.com\", , AdditionalParameters);"
+    }
   }
 ]
